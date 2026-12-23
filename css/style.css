@@ -781,3 +781,6 @@ footer a.rs-btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media (max-width:700px){.org .nm{font-size:13.5px}.org .nm .role{font-size:10.5px;padding:1px 5px}.org .go{font-size:11px}}
 .org.has .go,.org .go{font-size:12px;font-weight:600}
 @media (max-width:700px){.org.has .go,.org .go{font-size:11px}}
+
+/* 기관 카드 하단 안내 문구(기관 소개 보기, 소개자료 준비중) 숨김 */
+.org .go{display:none!important}
