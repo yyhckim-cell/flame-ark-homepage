@@ -545,7 +545,7 @@ footer .dash-note{color:var(--dmute);font-weight:600;font-size:15px}
 .techbg-in canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* 그림을 글 가까이 */
-@media (min-width:701px){.hero-art{right:clamp(0px,7vw,110px);-webkit-mask-image:radial-gradient(ellipse 54% 56% at 58% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 54% 56% at 58% 50%,#000 50%,transparent 100%)}.hero-art img{transform:scale(1.12);transform-origin:70% 50%}}
+@media (min-width:701px){.hero-art{right:clamp(0px,7vw,110px);-webkit-mask-image:radial-gradient(ellipse 50% 48% at 56% 50%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 50% 48% at 56% 50%,#000 42%,transparent 100%)}.hero-art img{transform:scale(1.12);transform-origin:70% 50%}}
 
 /* 데이터셋 칩 4개가 공간을 모두 쓰도록 */
 .mm{flex-wrap:nowrap;gap:10px}
@@ -784,3 +784,6 @@ footer a.rs-btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 /* 기관 카드 하단 안내 문구(기관 소개 보기, 소개자료 준비중) 숨김 */
 .org .go{display:none!important}
+
+/* 첫 화면 그림(병원 연결 도식)의 위아래 가장자리를 배경색으로 자연스럽게 이어 줌 */
+@media (min-width:701px){.hero-art{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}}

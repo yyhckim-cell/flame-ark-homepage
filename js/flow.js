@@ -1,6 +1,6 @@
 /* 그림 위의 절제된 움직임
-   1) 첫 화면(입자 흐름 그림) : 같은 크기의 작은 점이 가장자리에서 가운데 모임 지점으로 천천히 모임
-   2) 03 핵심기술(병원 연결 그림) : 병원에서 가운데 모델로 가는 느린 점 흐름과 은은한 글로우 */
+   1) 첫 화면(병원 연결 그림) : 병원에서 가운데 모델로 가는 느린 점 흐름과 은은한 글로우
+   2) 03 핵심기술(입자 흐름 그림) : 같은 크기의 작은 점이 가장자리에서 가운데 모임 지점으로 천천히 모임 */
 (function(){
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IW=1536,IH=1024;
@@ -17,10 +17,10 @@
   }
 
   /* 1) 첫 화면 */
-  var hv=document.getElementById('heroFlow');
+  var hv=document.getElementById('heroFlow'),cfgDots,cfgSphere;
   if(hv){
     var dots=[],FX=1120,FY=470;
-    layer(hv.parentNode,hv,{mobilePx:1,
+    cfgDots={mobilePx:1,
       init:function(W,H){var n=W<=900?20:34;dots=[];for(var i=0;i<n;i++){var s=Math.random(),x,y;
         if(s<.5){x=-20;y=Math.random()*H}else if(s<.75){x=Math.random()*W;y=-20}else{x=Math.random()*W;y=H+20}
         dots.push({x:x,y:y,d:9000+Math.random()*5000,o:Math.random()*14000,c:Math.random()<.25?'#5fd1c4':'#cbef43'})}},
@@ -28,7 +28,7 @@
         dots.forEach(function(p){var u=still?(p.o/14000)*.8:((t+p.o)%p.d)/p.d,e=u*u*(3-2*u);
           var x=p.x+(f.x-p.x)*e,y=p.y+(f.y-p.y)*e,a=u<.12?u/.12:(u>.85?(1-u)/.15:1);
           g.globalAlpha=Math.max(0,a)*.85;g.fillStyle=p.c;g.beginPath();g.arc(x,y,2,0,6.2832);g.fill()});
-        g.globalAlpha=1}});
+        g.globalAlpha=1}};
   }
 
   /* 2) 03 핵심기술 배경 */
@@ -42,7 +42,7 @@
       [[1232,808],[1100,740],[1000,650],[1020,592]],
       [[740,690],[800,590],[880,525],[950,520]]],N=6;
     function bez(p,u,m){var a=1-u,x=a*a*a*p[0][0]+3*a*a*u*p[1][0]+3*a*u*u*p[2][0]+u*u*u*p[3][0],y=a*a*a*p[0][1]+3*a*a*u*p[1][1]+3*a*u*u*p[2][1]+u*u*u*p[3][1];return m(x,y)}
-    layer(tb,tc,{mobilePx:.68,
+    cfgSphere={mobilePx:.68,
       draw:function(g,map,t,W,H,still){var c=map(C[0],C[1]),rad=150*c.s,pulse=still?.5:(.5+.5*Math.sin(t/1900));
         var gr=g.createRadialGradient(c.x,c.y,10*c.s,c.x,c.y,rad);
         gr.addColorStop(0,'rgba(203,239,67,'+(.10+.10*pulse)+')');gr.addColorStop(1,'rgba(203,239,67,0)');
@@ -50,7 +50,8 @@
         if(still)return;
         var tt=t*.00009;
         PATHS.forEach(function(p,k){for(var i=0;i<N;i++){var u=(tt+i/N+k*.13)%1,q=bez(p,u,map),a=Math.sin(u*Math.PI)*.75;
-          g.fillStyle='rgba(203,239,67,'+a.toFixed(3)+')';g.beginPath();g.arc(q.x,q.y,Math.max(1.4,2.2*c.s),0,6.2832);g.fill()}});}});
+          g.fillStyle='rgba(203,239,67,'+a.toFixed(3)+')';g.beginPath();g.arc(q.x,q.y,Math.max(1.4,2.2*c.s),0,6.2832);g.fill()}});}};
+    if(typeof cfgDots!=='undefined'&&hv){cfgSphere.mobilePx=1;cfgDots.mobilePx=.68;layer(hv.parentNode,hv,cfgSphere);layer(tb,tc,cfgDots)}
   }
 })();
 
