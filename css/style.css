@@ -21,7 +21,7 @@
   --pad:clamp(20px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--f);background:var(--l1);color:var(--ink);line-height:1.65;font-size:17px;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
