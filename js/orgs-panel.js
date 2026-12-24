@@ -3,11 +3,24 @@
   var dlg=document.getElementById('orgDlg'),dbody=document.getElementById('orgDlgBody'),lastBtn=null;
   if(!dlg)return;
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function bandify(){
+    var h=dbody.querySelector('.od-h'),kw=dbody.querySelector('.od-kw,.hp-chips');if(!h)return;
+    var im=lastBtn&&lastBtn.querySelector('.lg img');
+    var band=document.createElement('div');band.className='pp-head';
+    var hl=document.createElement('div');hl.className='pp-hl';
+    var ey=document.createElement('p');ey.className='pp-eyebrow';ey.textContent='PARTNER PROFILE';
+    hl.appendChild(ey);hl.appendChild(h);if(kw){kw.classList.add('pp-chips');hl.appendChild(kw)}
+    band.appendChild(hl);
+    if(im){var lg=document.createElement('div');lg.className='pp-logo';var i2=document.createElement('img');i2.src=im.getAttribute('src');i2.alt='';lg.appendChild(i2);band.appendChild(lg)}
+    var body=document.createElement('div');body.className='pp-body';
+    while(dbody.firstChild)body.appendChild(dbody.firstChild);
+    dbody.appendChild(band);dbody.appendChild(body);dbody.scrollTop=0;
+  }
   function openOrg(name){
     var d=(window.ORGS||{})[name];if(!d)return;
-    if(name==='하해호'&&window.HAHEHO_HTML){dbody.innerHTML=window.HAHEHO_HTML;dlg.classList.add('wide');
+    if(name==='하해호'&&window.HAHEHO_HTML){dbody.innerHTML=window.HAHEHO_HTML;dlg.classList.add('wide');bandify();
       var tb=dbody.querySelectorAll('.hp-tabs button'),pn=dbody.querySelectorAll('.hp-panel');
-      Array.prototype.forEach.call(tb,function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(tb,function(x,i){var on=x===b;x.setAttribute('aria-selected',on);pn[i].hidden=!on});dlg.scrollTop=0})});
+      Array.prototype.forEach.call(tb,function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(tb,function(x,i){var on=x===b;x.setAttribute('aria-selected',on);pn[i].hidden=!on});dbody.scrollTop=0})});
       if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.body.style.overflow='hidden';return}
     dlg.classList.remove('wide');
     var h='<header class="od-h"><h3 id="orgDlgT">'+esc(d.title)+'</h3>'+(d.subtitle?'<p class="od-sub">'+esc(d.subtitle)+'</p>':'')+'</header>';
@@ -22,6 +35,7 @@
       }).join('')+'</ol></section>';
     }
     dbody.innerHTML=h;
+    bandify();
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
     document.body.style.overflow='hidden';
   }
