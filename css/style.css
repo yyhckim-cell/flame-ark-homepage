@@ -820,3 +820,37 @@ footer a.rs-btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
   .orgdlg.wide .hp-tabs button{flex:none;min-width:130px}
 }
 .pp-body>.od-s:first-child{margin-top:0;border-top:0;padding-top:0}
+
+/* ===== v10 : 과제 전체 구조를 어두운 전체 폭 구간으로 ===== */
+.arch-sec{background:#0b2733;color:var(--dtext);border-bottom:1px solid var(--dline);padding:clamp(56px,7vw,96px) 0}
+.arch-sec .arch{margin-top:0;background:none;border-radius:0;padding:0}
+.arch-sec .arch-h h3{font-size:clamp(26px,3.2vw,42px);max-width:22em;color:#fff}
+.arch-sec .kicker{color:var(--dmute)}
+.arch-sec .arch .ly1,.arch-sec .arch .a2-l,.arch-sec .arch .a2-r,.arch-sec .arch .a3 li{background:var(--d2);border-color:rgba(255,255,255,.16)}
+.arch-sec .a1-card,.arch-sec .a1-cols>li,.arch-sec .a1-merge,.arch-sec .a2-flow b,.arch-sec .a2-sol li,.arch-sec .a2-dash li{background:rgba(8,33,44,.55);border-color:rgba(255,255,255,.16)}
+.arch-sec .chips4 li,.arch-sec .a1-cols ul li{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.22);transition:border-color .15s,background .15s}
+.arch-sec .chips4 li:hover,.arch-sec .a1-cols ul li:hover,.arch-sec .a2-sol li:hover,.arch-sec .a2-dash li:hover,.arch-sec .a3 li:hover{border-color:var(--acc);background:rgba(203,239,67,.08)}
+.arch-sec .a1-cols small{display:block;color:var(--acc);font-weight:600;font-size:12.5px;margin-top:2px}
+.arch-sec .chips4.wg li{color:#c3d6db}
+.arch-sec .a3 li{transition:border-color .15s,background .15s}
+
+/* v10_v3 : 대시보드 항목의 계획 표시 */
+.arch-sec .a2-dash small{display:block;margin-top:4px;color:var(--acc);font-size:13px;font-weight:600}
+
+/* ===== v10_v6 : 어두운 구간 안의 칸 안쪽을 밝은색으로 ===== */
+.arch-sec{--cell:#f2f6f3;--cell2:#e1eae6;--cellink:#0b1d26;--cellacc:#3f5a00}
+.arch-sec .chips4 li,.arch-sec .a1-cols ul li,.arch-sec .mm span,.arch-sec .a2-flow b,.arch-sec .a2-sol li,.arch-sec .a2-dash li,.arch-sec .a3 li,.arch-sec .a1-steps li{
+  background:var(--cell);color:var(--cellink);border:1px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.25);transition:box-shadow .15s,background .15s}
+.arch-sec .chips4.wg li{background:var(--cell2);color:var(--cellink)}
+.arch-sec .a1-cols small,.arch-sec .a2-dash small{color:var(--cellacc);font-weight:700}
+.arch-sec .a1-steps{gap:8px}
+.arch-sec .a1-steps li{padding:10px 4px;border-radius:4px}
+.arch-sec .a1-steps i{background:#0b2733;border-color:#0b2733;color:var(--acc)}
+.arch-sec .a2-fed{background:#e6f6a8;color:var(--cellink);border:1px solid var(--acc);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.arch-sec .a3 li{border-radius:6px}
+.arch-sec .a3 svg{stroke:#0b2733}
+.arch-sec .a3 p{color:var(--cellink)}
+.arch-sec .chips4 li:hover,.arch-sec .a1-cols ul li:hover,.arch-sec .a2-sol li:hover,.arch-sec .a2-dash li:hover,.arch-sec .a3 li:hover,.arch-sec .a1-steps li:hover,.arch-sec .mm span:hover,.arch-sec .a2-flow b:hover{background:#fff;box-shadow:0 0 0 3px var(--acc)}
+.arch-sec .chips4.wg li:hover{background:#fff}
+.arch-sec .arch .a3 li{background:var(--cell);border:1px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.arch-sec .arch .a3 li:hover{background:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
