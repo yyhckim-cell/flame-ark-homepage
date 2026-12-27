@@ -13,10 +13,17 @@
   function spy(){
     var y=window.scrollY+120,cur=null;
     secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
-    if(cur==='council')cur='roadmap';
+    if(cur==='roadmap')cur='solutions';
     $$('#gnbnav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
   }
   window.addEventListener('scroll',spy,{passive:true});spy();
+  /* 맨 위로 버튼 */
+  var tt=$('#toTop');
+  if(tt){
+    var ttShow=function(){var on=window.scrollY>400;if(on===!tt.hidden)return;tt.hidden=!on};
+    window.addEventListener('scroll',ttShow,{passive:true});ttShow();
+    tt.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
+  }
 
   /* 등장 효과 */
   var rv=$$('.reveal');
